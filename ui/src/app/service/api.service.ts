@@ -198,6 +198,8 @@ export class ApiRequest {
 
     constructor(private method: RequestMethod, private service: HttpClient, private url: string, public options: ApiRequestOptions) {
         this.id = Common.uniqueMd5(url + JSON.stringify(options));
+        this.attempts = 1;
+        this.maxAttempts = 1;
     }
 
     execute(): Observable<Response> {

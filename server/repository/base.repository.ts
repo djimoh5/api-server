@@ -7,6 +7,7 @@ import { Common } from '../../utility/common';
 import { BaseModel, GenericMap } from '../../model/shared.model';
 
 export interface RepositoryOptions {
+    searchGlobalObjects?: boolean;
     disableAuditLogs?: boolean;
     connection?: DatabaseConnection;
     explicitConnection?: boolean;
@@ -32,6 +33,8 @@ export abstract class BaseRepository {
 
     protected createContext(options: RepositoryOptions, collectionName: string) {
         this.contextOptions = {
+            tenantId: this.tenantId,
+            searchGlobalObjects: options.searchGlobalObjects,
             disableAuditLogs: options.disableAuditLogs,
             explicitConnection: options.explicitConnection,
             connection: options.connection || DatabaseConnection.APP

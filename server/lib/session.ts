@@ -111,6 +111,7 @@ export class Session implements ISession {
                 }
 
                 this.tokenData = data;
+                this.tenantId = data.tenantId;
                 this.setTokenExpiration(data.user);
 
                 if(jwtToken.exp - now < this.tokenExpiration) {

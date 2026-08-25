@@ -53,15 +53,15 @@ export class DatabaseContext implements IDatabaseContext {
 	}
 
 	private setTenant(data: any, isInsert: boolean = false, isRemove: boolean = false) {
-		if (!Common.isNullOrUndefined(this.options.tenantId) && !data._t) {
+		if (!Common.isNullOrUndefined(this.options.tenantId) && !data._tid) {
 			if (isInsert || isRemove || !this.options.searchGlobalObjects) {
-				data.tenantId = this.options.tenantId;
+				data._tid = this.options.tenantId;
 			}
 			else if (!this.options.searchGlobalObjects || isRemove) {
-				data.tenantId = this.options.tenantId;
+				data._tid = this.options.tenantId;
 			}
 			else {
-				const tenantOr: any[] = [{ tenantId: this.options.tenantId }, { tenantId: null }];
+				const tenantOr: any[] = [{ _tid: this.options.tenantId }, { _tid: null }];
 				
 				if (data.$or){
 					data.$and = [

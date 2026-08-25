@@ -53,7 +53,7 @@ export function setConfig(_argv: string[]) {
         console.log = () => {};
     }
 
-    console.log('environment:', Config.ENVIRONMENT, 'injected platform:', DeployConfig.INJECTED_PLATFORM_ID);
+    console.log('environment:', Config.ENVIRONMENT, 'injected tenant:', DeployConfig.INJECTED_TENANT_ID);
 }
 
 const argv = (<string[]>process.argv).slice(2);

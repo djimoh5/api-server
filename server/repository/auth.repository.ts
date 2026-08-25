@@ -6,7 +6,7 @@ import { UserAuth } from "../../model/auth.model";
 @Bootstrap()
 export class AuthRepository extends BaseRepository {
     constructor() {
-        super('agent_auth');
+        super('user_auth', { searchGlobalObjects: true });
     }
 
     getByUsername(username: string): Promise<UserAuth> {
