@@ -36,7 +36,7 @@ export class Server {
                 var host = (<AddressInfo>server.address()).address;
                 var port = (<AddressInfo>server.address()).port;
 
-                console.log('cortex server listening at http://%s:%s', host, port);
+                console.log(`${Config.APP_NAME} server listening at http://%s:%s`, host, port);
             });
 
             this.server = server;
